@@ -6,7 +6,7 @@
 
 ## Установка на macOS 13 и новее
 
-1. [Скачайте ZIP для Apple Silicon и Intel](https://github.com/tigran-halatrian/PlayRedirect/releases/download/v2.1.0/PlayRedirect-macOS.zip?download=1), распакуйте и откройте **Install.command**. Компилятор не нужен.
+1. [Скачайте ZIP для Apple Silicon и Intel](https://github.com/tigran-halatrian/PlayRedirect/releases/download/v2.1.1/PlayRedirect-macOS.zip?download=1), распакуйте и откройте **Install.command**. Компилятор не нужен.
 2. Выберите запуск при входе. Утилита запустится сразу при любом выборе. Для изменения настроек снова откройте PlayRedirect из домашней папки «Программы» (`~/Applications/PlayRedirect.app`).
 3. В «Системные настройки → Конфиденциальность и безопасность → Универсальный доступ» включите PlayRedirect. При обновлении может понадобиться удалить старую запись и заново добавить установленное приложение. Подождите до 10 секунд.
 4. Нажмите Play/Pause. Первое нажатие открывает закрытый плеер. Следующие переключают воспроизведение.
