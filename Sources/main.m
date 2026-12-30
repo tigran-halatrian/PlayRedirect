@@ -11,6 +11,14 @@
 static const CGEventType SystemDefined = (CGEventType)NSEventTypeSystemDefined;
 static const unsigned int PlayKey = 16;
 
+// AX windows may be inaccessible behind loginwindow. Let macOS handle
+// both edges of a press that started on the lock screen.
+static BOOL ScreenLocked(void) {
+    NSDictionary *session = CFBridgingRelease(CGSessionCopyCurrentDictionary());
+    return [session[@"CGSSessionScreenIsLocked"] boolValue] ||
+           [session[(__bridge NSString *)kCGSessionOnConsoleKey] isEqual:@NO];
+}
+
 @interface PlayRedirect : NSObject <NSApplicationDelegate>
 - (void)handlePlayPress;
 - (void)restoreTap;
@@ -30,9 +38,16 @@ static CGEventRef HandleEvent(CGEventTapProxy proxy, CGEventType type,
         uint32_t data = (uint32_t)key.data1;
         if ((data >> 16) != PlayKey) return event;
         unsigned int state = (data >> 8) & 0xFF;
+        static BOOL systemPress;
         if (state == 0xA && !(data & 1)) {
+            systemPress = ScreenLocked();
+            if (systemPress) {
+                os_log(OS_LOG_DEFAULT, "PlayRedirect: lock screen, passing Play to macOS");
+                return event;
+            }
             dispatch_async(dispatch_get_main_queue(), ^{ [app handlePlayPress]; });
         }
+        if (systemPress) return event;
         // Keep both edges (and hardware autorepeat) out of the system media router.
         return NULL;
     }

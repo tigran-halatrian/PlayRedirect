@@ -4,6 +4,8 @@ Send the Mac Play/Pause key to your preferred music app, even when a browser has
 
 **[Download for macOS 13+](https://github.com/tigran-halatrian/PlayRedirect/releases/download/v2.1.0/PlayRedirect-macOS.zip?download=1)** · Apple Silicon and Intel · [Инструкция на русском](README.ru.md) · [Release notes and checksums](https://github.com/tigran-halatrian/PlayRedirect/releases/latest)
 
+While the screen is locked, macOS handles Play/Pause using its current media session. The selected app takes priority again after unlock.
+
 ## Get started
 
 1. Extract the ZIP and open **Install.command**. Choose whether to start at login. PlayRedirect starts immediately either way.
