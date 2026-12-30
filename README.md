@@ -2,7 +2,7 @@
 
 Send the Mac Play/Pause key to your preferred music app, even when a browser has the active media session. If the player is closed, the first press opens it. Subsequent presses toggle playback. Other media keys keep their usual behavior.
 
-**[Download for macOS 13+](https://github.com/tigran-halatrian/PlayRedirect/releases/download/v2.1.1/PlayRedirect-macOS.zip?download=1)** · Apple Silicon and Intel · [Инструкция на русском](README.ru.md) · [Release notes and checksums](https://github.com/tigran-halatrian/PlayRedirect/releases/latest)
+**[Download for macOS 13+](https://github.com/tigran-halatrian/PlayRedirect/releases/download/v2.1.2/PlayRedirect-macOS.zip?download=1)** · Apple Silicon and Intel · [Инструкция на русском](README.ru.md) · [Release notes and checksums](https://github.com/tigran-halatrian/PlayRedirect/releases/latest)
 
 While the screen is locked, macOS handles Play/Pause using its current media session. The selected app takes priority again after unlock.
 

@@ -11,15 +11,11 @@ static id AXRead(AXUIElementRef element, CFStringRef attribute) {
     return CFBridgingRelease(value);
 }
 
-static BOOL IsPlayerButtonClass(id classes) {
+static BOOL HasClassPrefix(id classes, NSString *prefix) {
     if (![classes isKindOfClass:NSArray.class]) return NO;
     for (id name in classes) {
         if (![name isKindOfClass:NSString.class]) continue;
-        // Match the player controls and accept changes to the CSS module hash.
-        if ([name hasPrefix:@"VibePlayerControls_playButton__"] ||
-            [name hasPrefix:@"VibePlayerBar_playButton__"]) {
-            return YES;
-        }
+        if ([name hasPrefix:prefix]) return YES;
     }
     return NO;
 }
@@ -34,6 +30,14 @@ static BOOL IsGenericPlaybackButton(NSArray *items) {
             [labels containsObject:[value lowercaseString]]) return YES;
     }
     return NO;
+}
+
+static BOOL IsYandexPlayerButton(NSArray *items) {
+    id classes = items[1];
+    return HasClassPrefix(classes, @"VibePlayerControls_playButton__") ||
+           HasClassPrefix(classes, @"VibePlayerBar_playButton__") ||
+           (HasClassPrefix(classes, @"BaseSonataControlsDesktop_sonataButton__") &&
+            IsGenericPlaybackButton(items));
 }
 
 static void FindPlayerButtons(id element, BOOL yandex, NSMutableArray *buttons, NSUInteger depth,
@@ -54,7 +58,7 @@ static void FindPlayerButtons(id element, BOOL yandex, NSMutableArray *buttons, 
     if (items.count != attributes.count) return;
 
     if ([items[0] isEqual:@"AXButton"] &&
-        (yandex ? IsPlayerButtonClass(items[1]) : IsGenericPlaybackButton(items))) {
+        (yandex ? IsYandexPlayerButton(items) : IsGenericPlaybackButton(items))) {
         if (![buttons containsObject:element]) [buttons addObject:element];
     }
     if ([items[2] isKindOfClass:NSArray.class]) {
@@ -125,9 +129,13 @@ static void SendMusicPlayPause(pid_t pid) {
     // Closing the window can leave the player alive without accessible windows.
     if (!_button && _yandex && previous) {
         NSArray *windows = AXRead((__bridge AXUIElementRef)_application, kAXWindowsAttribute);
-        if ([windows isKindOfClass:NSArray.class] && windows.count == 0 &&
-            IsPlayerButtonClass(AXRead((__bridge AXUIElementRef)previous, CFSTR("AXDOMClassList")))) {
-            _button = previous;
+        if ([windows isKindOfClass:NSArray.class] && windows.count == 0) {
+            AXUIElementRef button = (__bridge AXUIElementRef)previous;
+            if (IsYandexPlayerButton(@[
+                NSNull.null, AXRead(button, CFSTR("AXDOMClassList")) ?: NSNull.null,
+                NSNull.null, AXRead(button, kAXTitleAttribute) ?: NSNull.null,
+                AXRead(button, kAXDescriptionAttribute) ?: NSNull.null
+            ])) _button = previous;
         }
     }
     if (!_button) {

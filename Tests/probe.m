@@ -33,7 +33,9 @@ static void ReadStatus(id element, Status *status) {
             if (![cssClass isKindOfClass:NSString.class]) continue;
             if ([attributes[0] isEqual:@"AXButton"] &&
                 ([cssClass hasPrefix:@"VibePlayerControls_playButton__"] ||
-                 [cssClass hasPrefix:@"VibePlayerBar_playButton__"])) {
+                 [cssClass hasPrefix:@"VibePlayerBar_playButton__"] ||
+                 ([cssClass hasPrefix:@"BaseSonataControlsDesktop_sonataButton__"] &&
+                  [@[@"Play", @"Pause", @"Воспроизведение", @"Пауза"] containsObject:attributes[1]]))) {
                 status->playback = [attributes[1] isEqual:@"Пауза"] ||
                                    [attributes[1] isEqual:@"Pause"];
             }
